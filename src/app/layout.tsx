@@ -1,23 +1,23 @@
 import type { Metadata, Viewport } from "next";
-import { chalk, mono, sans } from "./fonts";
+import { mono, sans } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Hriday Kadam · Entrepreneur, builder & operator",
   description:
-    "Hriday Kadam is an entrepreneur, builder and operator. Ventures, products, growth, and experiments. The whole page is a blackboard you can draw on.",
+    "Hriday Kadam is an entrepreneur, builder and operator. Ventures, products, growth, and experiments.",
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#151a17",
+  themeColor: "#0b0b0b",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable} ${chalk.variable}`}>
-      <body className="board-body antialiased">{children}</body>
+    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
+      <body className="site-body antialiased">{children}</body>
     </html>
   );
 }

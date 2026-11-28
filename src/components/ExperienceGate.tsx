@@ -5,8 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { DeviceShell } from "@/components/DeviceShell";
 import { LoadingShell } from "@/components/LoadingShell";
 import { PlainPortfolio } from "@/components/plain/PlainPortfolio";
-import { BlackboardPortfolio } from "@/components/blackboard/BlackboardPortfolio";
-import { chalk } from "@/app/fonts";
+import { MinimalPortfolio } from "@/components/minimal/MinimalPortfolio";
 
 function ExperienceGateInner() {
   const params = useSearchParams();
@@ -33,7 +32,7 @@ function ExperienceGateInner() {
     );
   }
 
-  return <BlackboardPortfolio chalkFont={chalk.style.fontFamily} />;
+  return <MinimalPortfolio />;
 }
 
 export function ExperienceGate() {
