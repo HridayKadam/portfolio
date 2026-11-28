@@ -5,6 +5,8 @@ import { useSearchParams } from "next/navigation";
 import { DeviceShell } from "@/components/DeviceShell";
 import { LoadingShell } from "@/components/LoadingShell";
 import { PlainPortfolio } from "@/components/plain/PlainPortfolio";
+import { BlackboardPortfolio } from "@/components/blackboard/BlackboardPortfolio";
+import { chalk } from "@/app/fonts";
 
 function ExperienceGateInner() {
   const params = useSearchParams();
@@ -23,7 +25,15 @@ function ExperienceGateInner() {
     );
   }
 
-  return <PlainPortfolio />;
+  if (params.get("view") === "plain") {
+    return (
+      <div className="plain-body min-h-screen">
+        <PlainPortfolio />
+      </div>
+    );
+  }
+
+  return <BlackboardPortfolio chalkFont={chalk.style.fontFamily} />;
 }
 
 export function ExperienceGate() {
