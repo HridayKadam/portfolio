@@ -3,9 +3,6 @@
 import { useState } from "react";
 import type { ReactNode } from "react";
 import { collaborations, community, contact, products, profile, ventures } from "@/config/content";
-import { Chalkboard } from "./Chalkboard";
-import type { Tool } from "./elements";
-
 type Footnote = {
   n: number;
   glyph: string;
@@ -101,33 +98,20 @@ function Ref({
   );
 }
 
-export function BlackboardPortfolio({ chalkFont }: { chalkFont: string }) {
-  const [tool, setTool] = useState<Tool>("hand");
+export function MinimalPortfolio() {
   const [activeNote, setActiveNote] = useState<number | null>(null);
   const x = contact.links.find((l) => l.id === "x");
   const otherLinks = contact.links.filter((l) => l.id !== "x");
 
   return (
-    <div className="board">
-      <div className="board-surface" aria-hidden="true" />
-
-      <main className="board-content mx-auto w-full max-w-[29rem] px-6 pb-48 pt-20 sm:pt-24">
-        <header className="flex items-start justify-between">
-          <div>
-            <h1 className="text-[15px] font-medium text-chalk">{profile.name}</h1>
-            <p className="text-[15px] text-chalk-dim">{profile.tagline.replace(/\.$/, "")}</p>
-          </div>
-          <button
-            type="button"
-            className="chalk-dot"
-            data-active={tool !== "hand"}
-            onClick={() => setTool(tool === "hand" ? "chalk" : "hand")}
-            title={tool === "hand" ? "Pick up the chalk" : "Put the chalk down"}
-            aria-label={tool === "hand" ? "Pick up the chalk" : "Put the chalk down"}
-          />
+    <div className="site">
+      <main className="site-content mx-auto w-full max-w-[29rem] px-6 pb-24 pt-20 sm:pt-24">
+        <header>
+          <h1 className="text-[15px] font-medium text-fg">{profile.name}</h1>
+          <p className="text-[15px] text-fg-dim">{profile.tagline.replace(/\.$/, "")}</p>
         </header>
 
-        <div className="hero mt-20 text-[15px] text-chalk">
+        <div className="hero mt-20 text-[15px] text-fg">
           <p>
             I build things I genuinely enjoy:{" "}
             <Ref n={1} active={activeNote} onHover={setActiveNote}>
@@ -172,8 +156,8 @@ export function BlackboardPortfolio({ chalkFont }: { chalkFont: string }) {
             >
               <span className="footnote-n">{f.n}</span>
               <Glyph letter={f.glyph} tint={f.tint} />
-              <span className="text-chalk">{f.name}</span>
-              <span className="text-chalk-dim">{f.detail}</span>
+              <span className="text-fg">{f.name}</span>
+              <span className="text-fg-dim">{f.detail}</span>
             </li>
           ))}
         </ol>
@@ -227,13 +211,10 @@ export function BlackboardPortfolio({ chalkFont }: { chalkFont: string }) {
           items={community.map((c) => ({ id: c.id, name: c.title, meta: c.subtitle, description: c.description }))}
         />
 
-        <footer className="mt-16 text-[13px] text-chalk-dim">
+        <footer className="mt-16 text-[13px] text-fg-dim">
           <p>{contact.message}</p>
-          <p className="mt-1">Anything you draw here stays on this board, in your browser.</p>
         </footer>
       </main>
-
-      <Chalkboard tool={tool} onToolChange={setTool} chalkFont={chalkFont} />
     </div>
   );
 }
