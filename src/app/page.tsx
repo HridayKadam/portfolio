@@ -1,5 +1,5 @@
-import { ExperienceGate } from "@/components/ExperienceGate";
+import { Site } from "@/components/Site";
 
 export default function Home() {
-  return <ExperienceGate />;
+  return <Site />;
 }

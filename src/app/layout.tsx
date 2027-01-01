@@ -1,22 +1,23 @@
 import type { Metadata, Viewport } from "next";
-import { mono, sans } from "./fonts";
+import { display, hand } from "./fonts";
+import { siteMeta } from "@/config/content";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Hriday Kadam · Entrepreneur, builder & operator",
-  description:
-    "Hriday Kadam is an entrepreneur, builder and operator. Ventures, products, growth, and experiments.",
+  title: siteMeta.title,
+  description: siteMeta.description,
+  metadataBase: new URL("https://hridaykadam.vercel.app"),
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0b0b0b",
+  themeColor: "#121212",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
+    <html lang="en" className={`${display.variable} ${hand.variable}`}>
       <body className="site-body antialiased">{children}</body>
     </html>
   );
