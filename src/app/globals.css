@@ -276,7 +276,7 @@ main {
 @media (max-width: 560px) {
   .block,
   .hero {
-    scroll-margin-top: 8.5rem;
+    scroll-margin-top: 10.5rem;
   }
 }
 
@@ -410,6 +410,13 @@ main {
   margin-bottom: 0.55rem;
   color: var(--blue);
   border-bottom: 1px dashed rgba(142, 197, 255, 0.45);
+}
+
+.note-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  margin: 0;
 }
 
 .logo-chip {

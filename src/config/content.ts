@@ -204,18 +204,28 @@ export const links = [
 export const publicNotes = [
   {
     text: "github bio: “19 // 1x exit // Serial entrepreneur”. the profile lists the company as Redlify, location “Moving to Mars!”, and 53 public repositories.",
-    href: "https://github.com/HridayKadam",
-    source: "github.com/HridayKadam",
+    sources: [{ href: "https://github.com/HridayKadam", label: "github.com/HridayKadam" }],
   },
   {
-    text: "the aug 8, 2026 press names him and credits the post to X/@hridaykadam.",
-    href: "https://www.ndtv.com/offbeat/student-reveals-difference-between-us-and-indian-startup-founders-they-talk-to-me-like-a-peer-11884309",
-    source: "ndtv, hindustan times, the economic times",
+    text: "ndtv, hindustan times, and the economic times covered his aug 7, 2026 x post on aug 8, 2026. ndtv embeds the post from @hridaykadam, and hindustan times credits X/@hridaykadam.",
+    sources: [
+      {
+        href: "https://www.ndtv.com/offbeat/student-reveals-difference-between-us-and-indian-startup-founders-they-talk-to-me-like-a-peer-11884309",
+        label: "ndtv",
+      },
+      {
+        href: "https://www.hindustantimes.com/trending/sf-founders-talk-to-me-like-a-peer-student-highlights-contrast-between-us-and-indian-startup-bosses-101786176515997.html",
+        label: "hindustan times",
+      },
+      {
+        href: "https://economictimes.indiatimes.com/news/new-updates/man-says-us-founders-talk-to-him-like-a-peer-indian-founders-seem-to-maintain-a-founder-aura/articleshow/133053859.cms",
+        label: "the economic times",
+      },
+    ],
   },
   {
     text: "twitterlaunch.com lists hriday@twitterlaunch.com as a contact.",
-    href: "https://www.twitterlaunch.com/",
-    source: "twitterlaunch.com",
+    sources: [{ href: "https://www.twitterlaunch.com/", label: "twitterlaunch.com" }],
   },
 ] as const;
 

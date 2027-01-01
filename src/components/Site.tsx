@@ -240,11 +240,21 @@ export function Site() {
           </h2>
           <div className="notes-list">
             {publicNotes.map((note) => (
-              <article key={note.source} className="glass-card">
+              <article key={note.text} className="glass-card">
                 <p>{note.text}</p>
-                <a className="site-link" href={note.href} target="_blank" rel="noopener noreferrer">
-                  {note.source}
-                </a>
+                <p className="note-sources">
+                  {note.sources.map((source) => (
+                    <a
+                      key={source.href}
+                      className="site-link"
+                      href={source.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {source.label}
+                    </a>
+                  ))}
+                </p>
               </article>
             ))}
           </div>
