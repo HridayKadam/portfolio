@@ -1,265 +1,260 @@
-/**
- * Portfolio content for HridayOS — edit this file to update copy across all devices.
- */
-
 export const profile = {
   name: "Hriday Kadam",
   tagline: "Entrepreneur, builder & operator.",
-  lockSubtitle: "entrepreneur, builder & operator",
-  principles: [
-    "Building things I genuinely enjoy.",
-    "Working ridiculously hard because I'm passionate about what I'm doing.",
-    "Experiencing as much of the world as possible with people I love working with.",
+  career:
+    "A career built around technology, entrepreneurship, distribution, communities and experimentation.",
+  bio: "Hriday Kadam is an entrepreneur and technology builder working across AI, data infrastructure and internet-native businesses. He has experimented with 50+ software projects, led Hack Club Mumbai for about 1.5 years, and built products across education, healthcare, media and technology. He co-founded Redlify, later rebranded as Starline (twitterlaunch.com), a distribution business that worked with YC-backed startups and generated over 150 million reported organic impressions. He is also building Moonmark, a data annotation platform. His journey includes selections across Founders, Inc., Null Fellows, HPAIR, Young Asians Fellowship and Red Bull Basement India, alongside community building, sponsorships, business development and startup operations. He is interested in the intersection of frontier AI, data infrastructure, product development and entrepreneurship.",
+  email: "hriday@moonmark.org",
+};
+
+export const scoreboard = [
+  { value: "150M+", label: "reported impressions" },
+  { value: "50+", label: "MIT App Inventor projects" },
+  { value: "85+", label: "MockCrack users" },
+  { value: "4", label: "YC-backed collaborations" },
+  { value: "$1K+", label: "sponsorships raised" },
+  { value: "1.5 yrs", label: "community leadership" },
+] as const;
+
+export const starline = {
+  name: "Starline",
+  href: "https://www.twitterlaunch.com",
+  formerly: "formerly Redlify",
+  cofounder: "Kavan Prajapati",
+  summary:
+    "A distribution-focused business helping startups get discovered and grow through online channels. Built with co-founder Kavan Prajapati. The brand now operates as Starline, with twitterlaunch.com.",
+  evolution: [
+    "Reddit marketing",
+    "X/Twitter launches",
+    "organic distribution",
+    "Answer Engine Optimization (AEO)",
+    "helping companies become visible in AI-generated answers",
+    "partnerships with founders and startups",
   ],
-  bio: [
-    "I've spent the last few years building products, experimenting with startups, working with early-stage companies and exploring the intersection of technology, growth and design. I've gone from building my first applications on MIT App Inventor to shipping software, launching products, working with startups and starting ventures of my own.",
-    "I'm currently exploring product, design, AI and entrepreneurship. Always building something, breaking something or thinking about what to build next.",
-    "I don't have everything figured out. That's kind of the fun part.",
+  numbers: [
+    { value: "150M+", label: "lifetime impressions" },
+    { value: "20M+", label: "impressions in three weeks" },
+    { value: "4", label: "YC-backed startup collaborations" },
+    { value: "2", label: "co-founders, Hriday and Kavan" },
+  ],
+  experience: [
+    "Worked with international startups",
+    "Negotiated $1,000 and $5,000 contracts",
+    "Developed monthly retainer proposals",
+    "Built client acquisition and outbound strategies",
+    "Explored VC partnerships for portfolio-company launches",
+    "Impression-based service packages",
+    "Managed a remote intern",
+    "Worked on scaling beyond founder-led content",
   ],
 };
 
-export type Venture = {
-  id: string;
-  name: string;
-  role: string;
-  description: string;
-  website?: string;
+export const moonmark = {
+  name: "Moonmark",
+  href: "https://moonmark.org",
+  summary:
+    "Moonmark is a data annotation platform — his involvement in the data infrastructure side of AI.",
+  interests: [
+    "frontier AI models",
+    "RLVR and reinforcement learning",
+    "coding and 3D environments",
+    "scientific research datasets",
+    "physical engineering",
+    "high-quality training data",
+    "data marketplaces",
+    "the economics of data",
+  ],
+  thesis:
+    "Data prices will drop dramatically, companies will get substantially more data for the same budget, and individuals will eventually monetize their personal data.",
 };
 
-export const ventures: Venture[] = [
+export const projects = [
   {
-    id: "redlify",
-    name: "Redlify",
-    role: "Co-founder",
-    description:
-      "Building an agency focused on answer engine optimization, AI search visibility and helping companies get discovered across the internet.",
+    name: "Moonmark",
+    detail: "Data annotation platform (current venture).",
+    href: "https://moonmark.org",
   },
   {
-    id: "voiceraft",
-    name: "Voiceraft",
-    role: "Venture",
-    description:
-      "Exploring voice AI and automation, building systems that make business workflows more intelligent.",
+    name: "Starline",
+    detail:
+      "twitterlaunch.com (formerly Redlify). Distribution, X launches, helping companies grow online presence. Rebranded venture.",
+    href: "https://www.twitterlaunch.com",
   },
-  {
-    id: "brainrot",
-    name: "Brainrot Interactive",
-    role: "Founder",
-    description:
-      "An independent gaming studio built around internet culture, absurd ideas and games that don't take themselves too seriously.",
-  },
-  {
-    id: "x-launch",
-    name: "X Launch Agency",
-    role: "Founder",
-    description:
-      "Helping products and startups launch, get discovered and build momentum through strategic distribution and social media.",
-  },
-];
+  { name: "MockCrack", detail: "Edtech project, 85+ users and 130+ PDFs." },
+  { name: "PodBite", detail: "Podcast/media product experiment." },
+  { name: "LogIT", detail: "Software project." },
+  { name: "Zipp Zag", detail: "Product experiment." },
+  { name: "Fizer Terminal", detail: "Software/product experiment." },
+  { name: "Shhh", detail: "App associated with the Swift Student Challenge ecosystem." },
+  { name: "ChatCare", detail: "AI project associated with the YA100 / NUS ecosystem." },
+  { name: "MediScribe", detail: "Healthcare technology project." },
+  { name: "OpenGradient", detail: "Project and ecosystem involvement." },
+  { name: "Polarcut.io", detail: "Software project." },
+  { name: "Voiceraft", detail: "Voice technology project." },
+  { name: "SnapJuice", detail: "Product experiment." },
+  { name: "Brainrot Interactive", detail: "Interactive/creative project." },
+] as const;
 
-export type Product = {
-  id: string;
-  name: string;
-  role: string;
-  description: string;
-  stat?: string;
-  website?: string;
-  tags?: string[];
-};
-
-export const products: Product[] = [
-  {
-    id: "mockcrack",
-    name: "Mockcrack",
-    role: "Founder / builder",
-    description:
-      "An AI-powered exam preparation platform designed to make studying more accessible and effective. Built around AI-assisted learning, mock examinations and document rendering.",
-    stat: "85+ users · 130+ PDFs rendered",
-    tags: ["AI", "EdTech"],
-  },
-  {
-    id: "podbite",
-    name: "Podbite",
-    role: "Builder",
-    description:
-      "A podcast clipping tool designed to turn long-form conversations into short-form content.",
-    tags: ["AI", "Content"],
-  },
-  {
-    id: "logit",
-    name: "Logit",
-    role: "Builder",
-    description: "A Chrome extension experiment focused on productivity and tracking everyday activity.",
-    tags: ["Chrome"],
-  },
-  {
-    id: "fizer",
-    name: "Fizer Terminal",
-    role: "Builder",
-    description: "A command-line developer tool exploring faster and more efficient workflows.",
-    tags: ["CLI", "DevTools"],
-  },
-  {
-    id: "zippzag",
-    name: "Zipp Zag",
-    role: "Builder",
-    description:
-      "An interactive software experiment exploring reflexes, reactions and engaging user experiences.",
-    tags: ["Games"],
-  },
-  {
-    id: "shhh",
-    name: "Shhh",
-    role: "Developer",
-    description:
-      "An iOS application built for the Apple Swift Student Challenge 2025. An exploration of native app development and the Apple ecosystem.",
-    tags: ["Swift", "iOS"],
-  },
-  {
-    id: "chatcare",
-    name: "Chatcare",
-    role: "Builder",
-    description:
-      "A product focused on elderly care and making technology more accessible for people who need it most.",
-    tags: ["Health"],
-  },
-  {
-    id: "snapjuice",
-    name: "Snapjuice",
-    role: "Builder",
-    description:
-      "A student-focused product experiment built around solving everyday problems for the student community.",
-    tags: ["Consumer"],
-  },
-];
-
-export const collaborations = [
-  {
-    id: "mediscribe",
-    name: "Mediscribe",
-    description:
-      "Worked on healthcare technology, AI modelling and product development, including a pilot associated with Tata Hospitals Mumbai.",
-  },
-  {
-    id: "opengradient",
-    name: "OpenGradient",
-    description:
-      "Technology and ecosystem-related work in the AI and decentralized technology space.",
-  },
-  {
-    id: "polarcut",
-    name: "Polarcut",
-    description:
-      "Startup and founder's office experience, working around early-stage company operations and execution.",
-    website: "https://polarcut.io",
-  },
-];
-
-export const earlyExperiments = {
+export const earlyBuilder = {
   title: "50+ MIT App Inventor projects",
-  body: "Before startups, before frameworks, before all the AI tools — there was just me trying to build applications. I started experimenting with software through MIT App Inventor, creating more than 50 applications. Looking back, this was probably where the obsession with building things started.",
-};
-
-export const growth = {
-  intro:
-    "I've spent a significant amount of time understanding how products get attention, how communities work and why some launches take off while others don't.",
-  bullets: [
-    "Organic growth and distribution",
-    "Reddit and community-led marketing",
-    "Product launch strategy",
-    "Creator and influencer campaigns",
-    "Founder-led distribution",
-    "Content strategy and positioning",
-    "Building growth systems for early-stage startups",
+  points: [
+    "Started by experimenting with technology and building things, across software, consumer apps, productivity, education and AI.",
+    "Built 50+ projects using MIT App Inventor.",
+    "Experimented with software products and applications; explored many product ideas.",
+    "Developed an interest in startups, technology and entrepreneurship.",
+    "Learned through building rather than restricting himself to formal coursework.",
   ],
-  footer:
-    "I've worked with multiple funded companies and helped generate millions of impressions through organic distribution campaigns.",
 };
 
-export const community = [
+export const hackClub = {
+  title: "Hack Club Mumbai",
+  role: "Chapter Lead for ~1.5 years",
+  href: "https://hackclub.com",
+  points: [
+    "Led the Mumbai chapter; organised developer-focused community activities.",
+    "Raised $600 for Campfire Ahmedabad; raised $1,000+ in total sponsorships.",
+    "Managed $3,000+ in event/community budgets.",
+    "Worked with sponsors and external organisations; helped students get into tech and software development.",
+  ],
+};
+
+export const recognition = [
   {
-    id: "hack-club",
-    title: "Hack Club Mumbai",
-    subtitle: "Community leadership",
-    description: "Organizing builders and helping people get started with technology.",
+    title: "Red Bull Basement India 2026",
+    detail: "Participated with Kavan Prajapati and advanced in a competition of 23,729 teams.",
   },
   {
-    id: "ya100",
+    title: "Founders, Inc. — The Residency Delta II",
+    detail: "Selected.",
+  },
+  {
+    title: "Null Fellows Part 2",
+    detail: "Selected (applied with Redlify).",
+  },
+  {
+    title: "HPAIR Harvard 2026",
+    detail: "Selected as a delegate (deferred participation).",
+  },
+  {
     title: "Young Asians Fellowship 2025",
-    subtitle: "Fellowship",
-    description: "Focused on ambitious young builders and entrepreneurs.",
+    detail: "Selected as a fellow.",
   },
   {
-    id: "swift",
-    title: "Apple Swift Student Challenge 2025",
-    subtitle: "Participant & developer",
-    description: "Native app development and the Apple ecosystem.",
+    title: "Perplexity Cookbook 2025",
+    detail: "Participation in the developer ecosystem.",
   },
   {
-    id: "ethglobal",
-    title: "ETHGlobal New Delhi",
-    subtitle: "Hackathon",
-    description: "Hackathon and developer ecosystem participation.",
+    title: "YA100 / NUS",
+    detail: "ChatCare project and programme involvement.",
   },
   {
-    id: "cal-hacks",
-    title: "Cal Hacks 2025",
-    subtitle: "Hackathon",
-    description: "Hackathon participation and builder community.",
+    title: "IAFF 2026",
+    detail: "Operations involvement at Qutb Minar.",
   },
-];
+] as const;
 
-export const notes = [
-  {
-    id: "building",
-    title: "What matters",
-    body: "Three things: build what I enjoy, work hard because I care, experience the world with people I love working with.",
-    updated: "Pinned",
-  },
-  {
-    id: "now",
-    title: "Right now",
-    body: "Exploring product, design, AI and entrepreneurship. Always building, breaking, or thinking about what to build next.",
-    updated: "Today",
-  },
-  {
-    id: "growth-note",
-    title: "Distribution",
-    body: growth.footer,
-    updated: "Work",
-  },
-];
-
-export const contact = {
-  headline: "Say hello",
-  message: "Mostly active on X. Links below.",
-  links: [
-    { id: "x", label: "X", href: "https://x.com/hridaykadam", subtitle: "@hridaykadam" },
-    { id: "in", label: "LinkedIn", href: "https://linkedin.com/in/hridaykadam", subtitle: "hridaykadam" },
-    { id: "gh", label: "GitHub", href: "https://github.com/hridaykadam", subtitle: "hridaykadam" },
-    { id: "sub", label: "Substack", href: "https://substack.com/@hridaykadam/posts", subtitle: "Writing" },
+export const businessDevelopment = {
+  title: "Business development and partnerships",
+  points: [
+    "OOH (out-of-home) advertising work: international client acquisition.",
+    "Partnerships with advertising and technology companies.",
+    "Distribution partnerships.",
+    "Bringing Indian execution capabilities to foreign tech clients.",
+    "Airport advertising opportunities, including a partnership involving Hitachi and advertising screens at Goa and Bengaluru airports.",
   ],
 };
+
+export const education = [
+  "Manipal University Jaipur (about two years completed).",
+  "Exploring a transfer to a US university, targeting Fall 2027.",
+  "Class 10: 92%. Class 12 (HSC): 65.14%. MET: 98 (university rank reported 30,600). CGPA approx 7–8.",
+] as const;
+
+export const interests = [
+  "AI and frontier models",
+  "data annotation and data infrastructure",
+  "RLVR and reinforcement learning",
+  "AI agents and automation",
+  "developer tools",
+  "distribution and growth",
+  "AEO and GEO",
+  "consumer applications",
+  "technology entrepreneurship",
+  "personal data economics",
+  "startup ecosystems and venture capital",
+] as const;
+
+export const aim =
+  "Aims to be an AI architect, product builder and operator rather than a traditional ML researcher.";
+
+export const timeline = [
+  {
+    stage: "Early years",
+    detail: "Experimentation: software, MIT App Inventor, many product ideas.",
+  },
+  {
+    stage: "Community building",
+    detail: "Hack Club Mumbai Chapter Lead; activities, sponsorships, budgets.",
+  },
+  {
+    stage: "Product building",
+    detail: "MockCrack, PodBite, Shhh, ChatCare, MediScribe and others.",
+  },
+  {
+    stage: "2025",
+    detail: "Startup ecosystem exposure: Perplexity Cookbook, Young Asians Fellowship.",
+  },
+  {
+    stage: "2026",
+    detail:
+      "Founder & operator: Redlify → Starline; YC-backed collaborations; Red Bull Basement, Founders, Inc., Null Fellows, HPAIR.",
+  },
+  {
+    stage: "2026–2027",
+    detail: "Data infrastructure: Moonmark, alongside Starline.",
+  },
+] as const;
+
+export const press = [
+  {
+    outlet: "NDTV",
+    date: "Aug 8, 2026",
+    title:
+      "Student Reveals Difference Between US And Indian Startup Founders: 'They Talk To Me Like A Peer'",
+    byline: "Abhinav Singh · Offbeat",
+    href: "https://www.ndtv.com/offbeat/student-reveals-difference-between-us-and-indian-startup-founders-they-talk-to-me-like-a-peer-11884309",
+  },
+  {
+    outlet: "Hindustan Times",
+    date: "Aug 8, 2026",
+    title:
+      "'SF founders talk to me like a peer': Student highlights contrast between US and Indian startup bosses",
+    byline: "Trisha Sengupta · Trending",
+    href: "https://www.hindustantimes.com/trending/sf-founders-talk-to-me-like-a-peer-student-highlights-contrast-between-us-and-indian-startup-bosses-101786176515997.html",
+  },
+  {
+    outlet: "The Economic Times",
+    date: "Aug 8, 2026",
+    title:
+      "Man says US founders talk to him like a peer, Indian founders seem to maintain a 'founder aura'",
+    href: "https://economictimes.indiatimes.com/news/new-updates/man-says-us-founders-talk-to-him-like-a-peer-indian-founders-seem-to-maintain-a-founder-aura/articleshow/133053859.cms",
+  },
+] as const;
+
+export const links = [
+  { id: "x", label: "X", href: "https://x.com/hridaykadam", detail: "@hridaykadam" },
+  {
+    id: "linkedin",
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/hridaykadam",
+    detail: "hridaykadam",
+  },
+  { id: "github", label: "GitHub", href: "https://github.com/HridayKadam", detail: "HridayKadam" },
+  { id: "email", label: "Email", href: "mailto:hriday@moonmark.org", detail: "hriday@moonmark.org" },
+] as const;
 
 export const siteMeta = {
-  systemName: "HridayOS",
-  version: "1.0.0",
-  tagline: profile.tagline,
+  title: "Hriday Kadam · Entrepreneur, builder & operator",
+  description:
+    "Hriday Kadam is an entrepreneur and technology builder working across AI, data infrastructure and internet-native businesses.",
 };
-
-export const finderFavorites = ["About", "Projects", "Experience", "Notes"];
-export const finderRecent = ["Mockcrack", "Redlify", "Hack Club Mumbai"];
-
-export const terminalLines = [
-  "HridayOS — welcome back, Hriday.",
-  "> whoami",
-  "  entrepreneur · builder · operator",
-  "> apps",
-  "  about projects experiments notes experience contact",
-  "> ls ~/ventures",
-  "  redlify  voiceraft  brainrot-interactive  x-launch-agency",
-  "> ls ~/products",
-  "  mockcrack  podbite  logit  fizer-terminal  shhh  ...",
-  "> echo ship() || die",
-  "ship() || die",
-];
