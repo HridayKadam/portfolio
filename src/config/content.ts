@@ -22,6 +22,7 @@ export const ventures = [
     href: "https://www.twitterlaunch.com/",
     site: "twitterlaunch.com",
     logo: "/logos/starline.png",
+    screen: true,
     summary: "building launch and distribution infrastructure for startups on X.",
   },
   {
@@ -101,6 +102,7 @@ export const communities = [
     detail: "the residency, delta ii.",
     href: "https://f.inc/",
     logo: "/logos/founders-inc.png",
+    screen: true,
   },
   {
     name: "red bull basement india top 3 out of 23K teams",
@@ -184,6 +186,7 @@ export const links = [
     href: "https://x.com/hridaykadam",
     detail: "@hridaykadam",
     logo: "/logos/x.png",
+    invert: true,
   },
   {
     id: "linkedin",

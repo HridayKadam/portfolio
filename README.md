@@ -1,13 +1,12 @@
 # hriday kadam
 
-Personal site for Hriday Kadam. Black and white, handwritten, with local logos. Blogs and reads are ready in `src/config/content.ts` and stay empty until links are added.
+Personal site for Hriday Kadam. Black background, handwritten type, colored text, and glass buttons. Blogs and reads are ready in `src/config/content.ts` and stay empty until links are added.
 
 ## Stack
 
 - Next.js 15 (App Router)
 - TypeScript
 - Tailwind CSS
-- rough.js
 
 ## Run locally
 
