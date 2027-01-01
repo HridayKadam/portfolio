@@ -1,6 +1,6 @@
-# Hriday Kadam
+# hriday kadam
 
-Personal site for Hriday Kadam. Hand-drawn whiteboard style: sketchy boxes, handwritten type, circled scoreboard numbers, a timeline, and a diagram of current work.
+Personal site for Hriday Kadam. Glass cards and local logos, with a few handwritten accents.
 
 ## Stack
 
@@ -20,7 +20,7 @@ Open [http://127.0.0.1:3000](http://127.0.0.1:3000).
 
 ## Content
 
-Edit `src/config/content.ts`.
+Edit `src/config/content.ts`. Logos live in `public/logos/`.
 
 ## Deploy
 

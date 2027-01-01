@@ -1,9 +1,9 @@
 import { SketchPaths } from "@/components/SketchPaths";
 import { sketchLine, sketchLinearPath, sketchRect } from "@/lib/sketch";
 
-const ink = "#eceae3";
-const blue = "#6eb0ff";
-const orange = "#f0a04a";
+const ink = "#f4f1ea";
+const blue = "#8ec5ff";
+const orange = "#f0b36a";
 
 function ArrowHead({
   x,
@@ -27,45 +27,6 @@ function ArrowHead({
   return <SketchPaths paths={sketchLinearPath([p1, p2, p3], { seed, stroke: color, strokeWidth: 1.8 })} />;
 }
 
-function HatchBand({
-  id,
-  x,
-  y,
-  w,
-  h,
-  seed,
-}: {
-  id: string;
-  x: number;
-  y: number;
-  w: number;
-  h: number;
-  seed: number;
-}) {
-  const lines = Array.from({ length: 22 }, (_, i) => {
-    const start = x - 30 + i * 18;
-    return sketchLine(start, y + h + 8, start + 70, y - 8, {
-      seed: seed + i,
-      stroke: orange,
-      strokeWidth: 1.1,
-      roughness: 0.85,
-    });
-  }).flat();
-
-  return (
-    <>
-      <defs>
-        <clipPath id={id}>
-          <rect x={x + 5} y={y + 5} width={w - 10} height={h - 10} />
-        </clipPath>
-      </defs>
-      <g clipPath={`url(#${id})`} opacity="0.5">
-        <SketchPaths paths={lines} />
-      </g>
-    </>
-  );
-}
-
 function DesktopDiagram() {
   const moon = { x: 36, y: 148, w: 250, h: 124 };
   const person = { x: 355, y: 154, w: 250, h: 112 };
@@ -76,9 +37,8 @@ function DesktopDiagram() {
       className="diagram-svg diagram-desktop"
       viewBox="0 0 960 340"
       role="img"
-      aria-label="Diagram of current work: Hriday building Moonmark and Starline."
+      aria-label="Diagram of current work: hriday building moonmark and starline."
     >
-      <HatchBand id="hatch-moon-d" {...moon} seed={80} />
       <SketchPaths
         paths={sketchRect(moon.x, moon.y, moon.w, moon.h, {
           seed: 3,
@@ -87,7 +47,6 @@ function DesktopDiagram() {
         })}
       />
       <SketchPaths paths={sketchRect(person.x, person.y, person.w, person.h, { seed: 7, stroke: ink })} />
-      <HatchBand id="hatch-star-d" {...star} seed={110} />
       <SketchPaths
         paths={sketchRect(star.x, star.y, star.w, star.h, {
           seed: 9,
@@ -115,34 +74,31 @@ function DesktopDiagram() {
       <ArrowHead x={star.x} y={star.y + star.h / 2} angle={0} color={blue} seed={34} />
 
       <text x={moon.x + moon.w / 2} y={moon.y + 54} textAnchor="middle" className="diagram-title diagram-title-hot">
-        MOONMARK
+        moonmark
       </text>
       <text x={moon.x + moon.w / 2} y={moon.y + 88} textAnchor="middle" className="diagram-sub">
-        data annotation platform
+        data annotation
       </text>
 
       <text x={person.x + person.w / 2} y={person.y + 50} textAnchor="middle" className="diagram-title">
-        HRIDAY
+        hriday
       </text>
       <text x={person.x + person.w / 2} y={person.y + 82} textAnchor="middle" className="diagram-sub">
         builder & operator
       </text>
 
       <text x={star.x + star.w / 2} y={star.y + 54} textAnchor="middle" className="diagram-title diagram-title-hot">
-        STARLINE
+        starline
       </text>
       <text x={star.x + star.w / 2} y={star.y + 88} textAnchor="middle" className="diagram-sub">
-        formerly Redlify
+        twitterlaunch.com
       </text>
 
       <text x={292} y={128} className="diagram-label diagram-label-blue">
         building
       </text>
       <text x={612} y={128} className="diagram-label diagram-label-blue">
-        co-founder
-      </text>
-      <text x={36} y={318} className="diagram-legend">
-        blue = current work
+        building
       </text>
     </svg>
   );
@@ -156,12 +112,11 @@ function MobileDiagram() {
   return (
     <svg
       className="diagram-svg diagram-mobile"
-      viewBox="0 0 360 500"
+      viewBox="0 0 360 490"
       role="img"
-      aria-label="Diagram of current work: Hriday building Moonmark and Starline."
+      aria-label="Diagram of current work: hriday building moonmark and starline."
     >
       <SketchPaths paths={sketchRect(person.x, person.y, person.w, person.h, { seed: 7, stroke: ink })} />
-      <HatchBand id="hatch-moon-m" {...moon} seed={90} />
       <SketchPaths
         paths={sketchRect(moon.x, moon.y, moon.w, moon.h, {
           seed: 3,
@@ -169,7 +124,6 @@ function MobileDiagram() {
           strokeWidth: 2.2,
         })}
       />
-      <HatchBand id="hatch-star-m" {...star} seed={120} />
       <SketchPaths
         paths={sketchRect(star.x, star.y, star.w, star.h, {
           seed: 9,
@@ -197,34 +151,31 @@ function MobileDiagram() {
       <ArrowHead x={180} y={star.y} angle={Math.PI / 2} color={blue} seed={44} />
 
       <text x={180} y={person.y + 42} textAnchor="middle" className="diagram-title">
-        HRIDAY
+        hriday
       </text>
       <text x={180} y={person.y + 70} textAnchor="middle" className="diagram-sub">
         builder & operator
       </text>
 
       <text x={180} y={moon.y + 48} textAnchor="middle" className="diagram-title diagram-title-hot">
-        MOONMARK
+        moonmark
       </text>
       <text x={180} y={moon.y + 80} textAnchor="middle" className="diagram-sub">
-        data annotation platform
+        data annotation
       </text>
 
       <text x={180} y={star.y + 48} textAnchor="middle" className="diagram-title diagram-title-hot">
-        STARLINE
+        starline
       </text>
       <text x={180} y={star.y + 80} textAnchor="middle" className="diagram-sub">
-        formerly Redlify
+        twitterlaunch.com
       </text>
 
       <text x={196} y={148} className="diagram-label diagram-label-blue">
         building
       </text>
       <text x={198} y={318} className="diagram-label diagram-label-blue">
-        co-founder
-      </text>
-      <text x={40} y={484} className="diagram-legend">
-        blue = current work
+        building
       </text>
     </svg>
   );
@@ -232,23 +183,12 @@ function MobileDiagram() {
 
 export function WorkDiagram() {
   return (
-    <figure className="diagram">
+    <figure className="diagram glass-card">
       <DesktopDiagram />
       <MobileDiagram />
       <figcaption className="sr-only">
-        Hriday is building Moonmark, a data annotation platform, and Starline, formerly Redlify, a distribution business co-founded with Kavan Prajapati.
+        hriday is building moonmark, exploring data annotation and AI training data, and starline, launch and distribution infrastructure for startups on X.
       </figcaption>
     </figure>
-  );
-}
-
-export function TimelineArrow() {
-  return (
-    <svg className="timeline-arrow" viewBox="0 0 40 54" aria-hidden="true">
-      <SketchPaths
-        paths={sketchLine(20, 4, 20, 38, { seed: 51, stroke: blue, strokeWidth: 1.8 })}
-      />
-      <ArrowHead x={20} y={40} angle={Math.PI / 2} color={blue} seed={52} />
-    </svg>
   );
 }
