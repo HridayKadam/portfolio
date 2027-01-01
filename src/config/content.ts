@@ -169,6 +169,14 @@ export const sideQuests = {
 export const beyondWork =
   "travelling, discovering new cities, listening to music, meeting interesting people, and collecting experiences.";
 
+export const blogs: { title: string; href: string; note?: string }[] = [];
+
+export const reads: { title: string; href: string; note?: string }[] = [];
+
+export const blogsEmpty = "blogs coming soon.";
+
+export const readsEmpty = "reads coming soon.";
+
 export const links = [
   {
     id: "x",

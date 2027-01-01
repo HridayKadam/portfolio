@@ -1,191 +1,92 @@
 import { SketchPaths } from "@/components/SketchPaths";
-import { sketchLine, sketchLinearPath, sketchRect } from "@/lib/sketch";
+import { sketchLine, sketchRoundedRect } from "@/lib/sketch";
 
-const ink = "#f4f1ea";
-const blue = "#8ec5ff";
-const orange = "#f0b36a";
+const ink = "#f4f4f4";
 
-function ArrowHead({
-  x,
-  y,
-  angle,
-  color,
-  seed,
+function PanelDiagram({
+  className,
+  viewBox,
+  frame,
+  radius,
+  columns,
 }: {
-  x: number;
-  y: number;
-  angle: number;
-  color: string;
-  seed: number;
+  className: string;
+  viewBox: string;
+  frame: { x: number; y: number; w: number; h: number };
+  radius: number;
+  columns: { title: string; sub: string; x: number }[];
 }) {
-  const size = 12;
-  const left = angle + Math.PI * 0.78;
-  const right = angle - Math.PI * 0.78;
-  const p1: [number, number] = [x + Math.cos(left) * size, y + Math.sin(left) * size];
-  const p2: [number, number] = [x, y];
-  const p3: [number, number] = [x + Math.cos(right) * size, y + Math.sin(right) * size];
-  return <SketchPaths paths={sketchLinearPath([p1, p2, p3], { seed, stroke: color, strokeWidth: 1.8 })} />;
-}
-
-function DesktopDiagram() {
-  const moon = { x: 36, y: 148, w: 250, h: 124 };
-  const person = { x: 355, y: 154, w: 250, h: 112 };
-  const star = { x: 674, y: 148, w: 250, h: 124 };
+  const splitA = frame.x + frame.w / 3;
+  const splitB = frame.x + (frame.w * 2) / 3;
+  const midY = frame.y + frame.h / 2;
 
   return (
     <svg
-      className="diagram-svg diagram-desktop"
-      viewBox="0 0 960 340"
+      className={`diagram-svg ${className}`}
+      viewBox={viewBox}
       role="img"
       aria-label="Diagram of current work: hriday building moonmark and starline."
     >
       <SketchPaths
-        paths={sketchRect(moon.x, moon.y, moon.w, moon.h, {
-          seed: 3,
-          stroke: orange,
-          strokeWidth: 2.2,
-        })}
-      />
-      <SketchPaths paths={sketchRect(person.x, person.y, person.w, person.h, { seed: 7, stroke: ink })} />
-      <SketchPaths
-        paths={sketchRect(star.x, star.y, star.w, star.h, {
-          seed: 9,
-          stroke: orange,
-          strokeWidth: 2.2,
-        })}
-      />
-
-      <SketchPaths
-        paths={sketchLine(person.x, person.y + person.h / 2, moon.x + moon.w, moon.y + moon.h / 2, {
-          seed: 31,
-          stroke: blue,
-          strokeWidth: 2,
-        })}
-      />
-      <ArrowHead x={moon.x + moon.w} y={moon.y + moon.h / 2} angle={Math.PI} color={blue} seed={32} />
-
-      <SketchPaths
-        paths={sketchLine(person.x + person.w, person.y + person.h / 2, star.x, star.y + star.h / 2, {
-          seed: 33,
-          stroke: blue,
-          strokeWidth: 2,
-        })}
-      />
-      <ArrowHead x={star.x} y={star.y + star.h / 2} angle={0} color={blue} seed={34} />
-
-      <text x={moon.x + moon.w / 2} y={moon.y + 54} textAnchor="middle" className="diagram-title diagram-title-hot">
-        moonmark
-      </text>
-      <text x={moon.x + moon.w / 2} y={moon.y + 88} textAnchor="middle" className="diagram-sub">
-        data annotation
-      </text>
-
-      <text x={person.x + person.w / 2} y={person.y + 50} textAnchor="middle" className="diagram-title">
-        hriday
-      </text>
-      <text x={person.x + person.w / 2} y={person.y + 82} textAnchor="middle" className="diagram-sub">
-        builder & operator
-      </text>
-
-      <text x={star.x + star.w / 2} y={star.y + 54} textAnchor="middle" className="diagram-title diagram-title-hot">
-        starline
-      </text>
-      <text x={star.x + star.w / 2} y={star.y + 88} textAnchor="middle" className="diagram-sub">
-        twitterlaunch.com
-      </text>
-
-      <text x={292} y={128} className="diagram-label diagram-label-blue">
-        building
-      </text>
-      <text x={612} y={128} className="diagram-label diagram-label-blue">
-        building
-      </text>
-    </svg>
-  );
-}
-
-function MobileDiagram() {
-  const person = { x: 70, y: 16, w: 220, h: 92 };
-  const moon = { x: 40, y: 168, w: 280, h: 112 };
-  const star = { x: 40, y: 340, w: 280, h: 112 };
-
-  return (
-    <svg
-      className="diagram-svg diagram-mobile"
-      viewBox="0 0 360 490"
-      role="img"
-      aria-label="Diagram of current work: hriday building moonmark and starline."
-    >
-      <SketchPaths paths={sketchRect(person.x, person.y, person.w, person.h, { seed: 7, stroke: ink })} />
-      <SketchPaths
-        paths={sketchRect(moon.x, moon.y, moon.w, moon.h, {
-          seed: 3,
-          stroke: orange,
-          strokeWidth: 2.2,
+        paths={sketchRoundedRect(frame.x, frame.y, frame.w, frame.h, radius, {
+          seed: 4,
+          stroke: ink,
+          strokeWidth: 2.1,
         })}
       />
       <SketchPaths
-        paths={sketchRect(star.x, star.y, star.w, star.h, {
-          seed: 9,
-          stroke: orange,
-          strokeWidth: 2.2,
+        paths={sketchLine(splitA, frame.y + 8, splitA, frame.y + frame.h - 8, {
+          seed: 11,
+          stroke: ink,
+          strokeWidth: 1.7,
         })}
       />
-
       <SketchPaths
-        paths={sketchLine(180, person.y + person.h, 180, moon.y, {
-          seed: 41,
-          stroke: blue,
-          strokeWidth: 2,
+        paths={sketchLine(splitB, frame.y + 8, splitB, frame.y + frame.h - 8, {
+          seed: 15,
+          stroke: ink,
+          strokeWidth: 1.7,
         })}
       />
-      <ArrowHead x={180} y={moon.y} angle={Math.PI / 2} color={blue} seed={42} />
-
-      <SketchPaths
-        paths={sketchLine(180, moon.y + moon.h, 180, star.y, {
-          seed: 43,
-          stroke: blue,
-          strokeWidth: 2,
-        })}
-      />
-      <ArrowHead x={180} y={star.y} angle={Math.PI / 2} color={blue} seed={44} />
-
-      <text x={180} y={person.y + 42} textAnchor="middle" className="diagram-title">
-        hriday
-      </text>
-      <text x={180} y={person.y + 70} textAnchor="middle" className="diagram-sub">
-        builder & operator
-      </text>
-
-      <text x={180} y={moon.y + 48} textAnchor="middle" className="diagram-title diagram-title-hot">
-        moonmark
-      </text>
-      <text x={180} y={moon.y + 80} textAnchor="middle" className="diagram-sub">
-        data annotation
-      </text>
-
-      <text x={180} y={star.y + 48} textAnchor="middle" className="diagram-title diagram-title-hot">
-        starline
-      </text>
-      <text x={180} y={star.y + 80} textAnchor="middle" className="diagram-sub">
-        twitterlaunch.com
-      </text>
-
-      <text x={196} y={148} className="diagram-label diagram-label-blue">
-        building
-      </text>
-      <text x={198} y={318} className="diagram-label diagram-label-blue">
-        building
-      </text>
+      {columns.map((column) => (
+        <g key={column.title}>
+          <text x={column.x} y={midY - 6} textAnchor="middle" className="diagram-title">
+            {column.title}
+          </text>
+          <text x={column.x} y={midY + 22} textAnchor="middle" className="diagram-sub">
+            {column.sub}
+          </text>
+        </g>
+      ))}
     </svg>
   );
 }
 
 export function WorkDiagram() {
   return (
-    <figure className="diagram glass-card">
-      <DesktopDiagram />
-      <MobileDiagram />
+    <figure className="diagram ink-card">
+      <PanelDiagram
+        className="diagram-desktop"
+        viewBox="0 0 720 220"
+        frame={{ x: 16, y: 16, w: 688, h: 188 }}
+        radius={28}
+        columns={[
+          { title: "moonmark", sub: "data annotation", x: 130 },
+          { title: "hriday", sub: "builder & operator", x: 360 },
+          { title: "starline", sub: "twitterlaunch.com", x: 590 },
+        ]}
+      />
+      <PanelDiagram
+        className="diagram-mobile"
+        viewBox="0 0 360 148"
+        frame={{ x: 8, y: 8, w: 344, h: 132 }}
+        radius={18}
+        columns={[
+          { title: "moonmark", sub: "annotation", x: 65 },
+          { title: "hriday", sub: "builder", x: 180 },
+          { title: "starline", sub: "twitterlaunch", x: 295 },
+        ]}
+      />
       <figcaption className="sr-only">
         hriday is building moonmark, exploring data annotation and AI training data, and starline, launch and distribution infrastructure for startups on X.
       </figcaption>

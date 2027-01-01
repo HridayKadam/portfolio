@@ -54,6 +54,30 @@ export function sketchLinearPath(
   return sketchPaths(generator.linearPath(points, { ...base, ...options }));
 }
 
+export function sketchRoundedRect(
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  r: number,
+  options: Options = {},
+): SketchPath[] {
+  const radius = Math.min(r, w / 2, h / 2);
+  const d = [
+    `M ${x + radius} ${y}`,
+    `H ${x + w - radius}`,
+    `Q ${x + w} ${y} ${x + w} ${y + radius}`,
+    `V ${y + h - radius}`,
+    `Q ${x + w} ${y + h} ${x + w - radius} ${y + h}`,
+    `H ${x + radius}`,
+    `Q ${x} ${y + h} ${x} ${y + h - radius}`,
+    `V ${y + radius}`,
+    `Q ${x} ${y} ${x + radius} ${y}`,
+    "Z",
+  ].join(" ");
+  return sketchPaths(generator.path(d, { ...base, ...options }));
+}
+
 export function sketchEllipse(
   x: number,
   y: number,

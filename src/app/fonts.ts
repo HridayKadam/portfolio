@@ -1,4 +1,4 @@
-import { Caveat, Outfit } from "next/font/google";
+import { Caveat, Kalam } from "next/font/google";
 
 export const display = Caveat({
   subsets: ["latin"],
@@ -7,9 +7,9 @@ export const display = Caveat({
   display: "swap",
 });
 
-export const sans = Outfit({
+export const hand = Kalam({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-sans",
+  weight: ["300", "400", "700"],
+  variable: "--font-hand",
   display: "swap",
 });

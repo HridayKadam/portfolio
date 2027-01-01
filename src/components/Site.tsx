@@ -3,6 +3,8 @@ import { HashScroll } from "@/components/HashScroll";
 import { WorkDiagram } from "@/components/WorkDiagram";
 import {
   beyondWork,
+  blogs,
+  blogsEmpty,
   collaboratorNote,
   collaborators,
   communities,
@@ -14,6 +16,8 @@ import {
   profile,
   projects,
   publicNotes,
+  reads,
+  readsEmpty,
   scoreboard,
   sideQuests,
   ventures,
@@ -26,9 +30,6 @@ export function Site() {
       <a className="skip-link" href="#main">
         skip to content
       </a>
-      <div className="glow glow-a" aria-hidden="true" />
-      <div className="glow glow-b" aria-hidden="true" />
-      <div className="glow glow-c" aria-hidden="true" />
 
       <header className="site-header">
         <a href="#top" className="brand">
@@ -39,6 +40,8 @@ export function Site() {
           <a href="#currently">currently</a>
           <a href="#built">built</a>
           <a href="#press">press</a>
+          <a href="#blogs">blogs</a>
+          <a href="#reads">reads</a>
           <a href="#links">links</a>
         </nav>
       </header>
@@ -71,7 +74,7 @@ export function Site() {
           </h2>
           <div className="scoreboard">
             {scoreboard.map((item) => (
-              <article key={item.label} className="glass-card stat-card">
+              <article key={item.label} className="ink-card stat-card">
                 <strong>{item.value}</strong>
                 <span>{item.label}</span>
               </article>
@@ -86,7 +89,7 @@ export function Site() {
           </h2>
           <div className="venture-grid">
             {ventures.map((venture) => (
-              <article key={venture.id} className="glass-card venture-card">
+              <article key={venture.id} className="ink-card venture-card">
                 <Logo src={venture.logo} alt="" />
                 <h3>
                   <a href={venture.href} target="_blank" rel="noopener noreferrer">
@@ -109,24 +112,24 @@ export function Site() {
           </h2>
           <div className="logo-grid">
             {collaborators.map((item) => {
-              const inner = (
-                <>
-                  {item.logo ? <Logo src={item.logo} alt="" /> : <span className="wordmark">{item.name}</span>}
-                  {item.logo ? <span>{item.name}</span> : null}
-                </>
+              const inner = item.logo ? (
+                <Logo src={item.logo} alt="" />
+              ) : (
+                <span className="wordmark">{item.name}</span>
               );
               return item.href ? (
                 <a
                   key={item.name}
-                  className="glass-card logo-chip"
+                  className="ink-card logo-chip"
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label={item.name}
                 >
                   {inner}
                 </a>
               ) : (
-                <div key={item.name} className="glass-card logo-chip">
+                <div key={item.name} className="ink-card logo-chip" aria-label={item.name}>
                   {inner}
                 </div>
               );
@@ -142,7 +145,7 @@ export function Site() {
           </h2>
           <div className="project-grid">
             {projects.map((project) => (
-              <article key={project.name} className="glass-card project-card">
+              <article key={project.name} className="ink-card project-card">
                 <h3>{project.name}</h3>
                 <p>{project.detail}</p>
               </article>
@@ -150,7 +153,7 @@ export function Site() {
           </div>
           <ul className="experiment-list">
             {experiments.map((item) => (
-              <li key={item.name} className="glass-card experiment-chip">
+              <li key={item.name} className="ink-card experiment-chip">
                 <strong>{item.name}</strong>
                 <span>({item.note})</span>
               </li>
@@ -166,7 +169,7 @@ export function Site() {
           </h2>
           <div className="project-grid">
             {communities.map((item) => (
-              <article key={item.name} className="glass-card community-card">
+              <article key={item.name} className="ink-card community-card">
                 {item.logo ? (
                   <Logo src={item.logo} alt="" invert={"invert" in item && item.invert} />
                 ) : (
@@ -193,12 +196,10 @@ export function Site() {
           <p className="lede">{pressIntro}</p>
           <div className="press-list">
             {press.map((item) => (
-              <article key={item.outlet} className="glass-card press-card">
-                <Logo src={item.logo} alt="" />
+              <article key={item.outlet} className="ink-card press-card">
+                <Logo src={item.logo} alt={item.outlet} />
                 <div>
-                  <p className="card-kicker">
-                    {item.outlet} · {item.date}
-                  </p>
+                  <p className="card-kicker">{item.date}</p>
                   <h3>
                     <a href={item.href} target="_blank" rel="noopener noreferrer">
                       {item.title}
@@ -210,12 +211,15 @@ export function Site() {
           </div>
         </section>
 
+        <ReadingList id="blogs" title="blogs" items={blogs} empty={blogsEmpty} />
+        <ReadingList id="reads" title="reads" items={reads} empty={readsEmpty} />
+
         <section className="block" id="quests">
           <h2>
             side quests
             <Underline />
           </h2>
-          <article className="glass-card">
+          <article className="ink-card">
             <h3>{sideQuests.name}</h3>
             <p>{sideQuests.detail}</p>
             <p>{sideQuests.projects}</p>
@@ -228,7 +232,7 @@ export function Site() {
             beyond work
             <Underline />
           </h2>
-          <article className="glass-card">
+          <article className="ink-card">
             <p>{beyondWork}</p>
           </article>
         </section>
@@ -240,7 +244,7 @@ export function Site() {
           </h2>
           <div className="notes-list">
             {publicNotes.map((note) => (
-              <article key={note.text} className="glass-card">
+              <article key={note.text} className="ink-card">
                 <p>{note.text}</p>
                 <p className="note-sources">
                   {note.sources.map((source) => (
@@ -269,20 +273,17 @@ export function Site() {
             {links.map((link) => (
               <li key={link.id}>
                 <a
-                  className="glass-card contact-card"
+                  className="ink-card contact-card"
                   href={link.href}
                   target={link.id === "email" ? undefined : "_blank"}
                   rel={link.id === "email" ? undefined : "noopener noreferrer"}
+                  aria-label={link.logo ? link.label : undefined}
                 >
                   {link.logo ? (
                     <Logo src={link.logo} alt="" invert={"invert" in link && link.invert} />
                   ) : (
-                    <span className="wordmark">@</span>
-                  )}
-                  <span>
-                    <span className="contact-label">{link.label}</span>
                     <span className="contact-detail">{link.detail}</span>
-                  </span>
+                  )}
                 </a>
               </li>
             ))}
@@ -303,6 +304,45 @@ export function Site() {
   );
 }
 
+function ReadingList({
+  id,
+  title,
+  items,
+  empty,
+}: {
+  id: string;
+  title: string;
+  items: readonly { title: string; href: string; note?: string }[];
+  empty: string;
+}) {
+  return (
+    <section className="block" id={id}>
+      <h2>
+        {title}
+        <Underline />
+      </h2>
+      {items.length === 0 ? (
+        <article className="ink-card">
+          <p>{empty}</p>
+        </article>
+      ) : (
+        <div className="notes-list">
+          {items.map((item) => (
+            <article key={item.href} className="ink-card">
+              <h3>
+                <a href={item.href} target="_blank" rel="noopener noreferrer">
+                  {item.title}
+                </a>
+              </h3>
+              {item.note ? <p>{item.note}</p> : null}
+            </article>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
+
 function SocialRow() {
   return (
     <ul className="social-row">
@@ -310,9 +350,8 @@ function SocialRow() {
         .filter((link) => link.id !== "email")
         .map((link) => (
           <li key={link.id}>
-            <a href={link.href} target="_blank" rel="noopener noreferrer">
+            <a href={link.href} target="_blank" rel="noopener noreferrer" aria-label={link.label}>
               {link.logo ? <Logo src={link.logo} alt="" invert={"invert" in link && link.invert} /> : null}
-              {link.label}
             </a>
           </li>
         ))}

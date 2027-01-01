@@ -1,6 +1,6 @@
 # hriday kadam
 
-Personal site for Hriday Kadam. Glass cards and local logos, with a few handwritten accents.
+Personal site for Hriday Kadam. Black and white, handwritten, with local logos. Blogs and reads are ready in `src/config/content.ts` and stay empty until links are added.
 
 ## Stack
 
