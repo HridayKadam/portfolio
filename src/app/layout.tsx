@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { display, sans } from "./fonts";
+import { display, hand } from "./fonts";
 import { siteMeta } from "@/config/content";
 import "./globals.css";
 
@@ -12,12 +12,12 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#07080d",
+  themeColor: "#000000",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable}`}>
+    <html lang="en" className={`${display.variable} ${hand.variable}`}>
       <body className="site-body antialiased">{children}</body>
     </html>
   );
