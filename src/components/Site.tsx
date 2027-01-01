@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { HashScroll } from "@/components/HashScroll";
-import { WorkDiagram } from "@/components/WorkDiagram";
 import {
   beyondWork,
   blogs,
@@ -64,7 +63,6 @@ export function Site() {
           </p>
           <p className="place">{profile.place}</p>
           <SocialRow />
-          <WorkDiagram />
         </section>
 
         <section className="block" id="done">
@@ -74,7 +72,7 @@ export function Site() {
           </h2>
           <div className="scoreboard">
             {scoreboard.map((item) => (
-              <article key={item.label} className="ink-card stat-card">
+              <article key={item.label} className="stat-card">
                 <strong>{item.value}</strong>
                 <span>{item.label}</span>
               </article>
@@ -89,8 +87,13 @@ export function Site() {
           </h2>
           <div className="venture-grid">
             {ventures.map((venture) => (
-              <article key={venture.id} className="ink-card venture-card">
-                <Logo src={venture.logo} alt="" />
+              <article key={venture.id} className="venture-card">
+                <Logo
+                  src={venture.logo}
+                  alt=""
+                  invert={"invert" in venture && Boolean(venture.invert)}
+                  screen={"screen" in venture && Boolean(venture.screen)}
+                />
                 <h3>
                   <a href={venture.href} target="_blank" rel="noopener noreferrer">
                     {venture.name}
@@ -113,14 +116,14 @@ export function Site() {
           <div className="logo-grid">
             {collaborators.map((item) => {
               const inner = item.logo ? (
-                <Logo src={item.logo} alt="" />
+                <Logo src={item.logo} alt="" screen={"screen" in item && Boolean(item.screen)} />
               ) : (
                 <span className="wordmark">{item.name}</span>
               );
               return item.href ? (
                 <a
                   key={item.name}
-                  className="ink-card logo-chip"
+                  className="glass-btn logo-chip"
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -129,7 +132,7 @@ export function Site() {
                   {inner}
                 </a>
               ) : (
-                <div key={item.name} className="ink-card logo-chip" aria-label={item.name}>
+                <div key={item.name} className="glass-btn logo-chip" aria-label={item.name}>
                   {inner}
                 </div>
               );
@@ -145,7 +148,7 @@ export function Site() {
           </h2>
           <div className="project-grid">
             {projects.map((project) => (
-              <article key={project.name} className="ink-card project-card">
+              <article key={project.name} className="project-card">
                 <h3>{project.name}</h3>
                 <p>{project.detail}</p>
               </article>
@@ -153,7 +156,7 @@ export function Site() {
           </div>
           <ul className="experiment-list">
             {experiments.map((item) => (
-              <li key={item.name} className="ink-card experiment-chip">
+              <li key={item.name} className="experiment-chip">
                 <strong>{item.name}</strong>
                 <span>({item.note})</span>
               </li>
@@ -169,9 +172,14 @@ export function Site() {
           </h2>
           <div className="project-grid">
             {communities.map((item) => (
-              <article key={item.name} className="ink-card community-card">
+              <article key={item.name} className="community-card">
                 {item.logo ? (
-                  <Logo src={item.logo} alt="" invert={"invert" in item && item.invert} />
+                  <Logo
+                    src={item.logo}
+                    alt=""
+                    invert={"invert" in item && Boolean(item.invert)}
+                    screen={"screen" in item && Boolean(item.screen)}
+                  />
                 ) : (
                   <span className="logo wordmark-tile" aria-hidden="true">
                     ya
@@ -196,7 +204,7 @@ export function Site() {
           <p className="lede">{pressIntro}</p>
           <div className="press-list">
             {press.map((item) => (
-              <article key={item.outlet} className="ink-card press-card">
+              <article key={item.outlet} className="press-card">
                 <Logo src={item.logo} alt={item.outlet} />
                 <div>
                   <p className="card-kicker">{item.date}</p>
@@ -219,7 +227,7 @@ export function Site() {
             side quests
             <Underline />
           </h2>
-          <article className="ink-card">
+          <article className="plain-block">
             <h3>{sideQuests.name}</h3>
             <p>{sideQuests.detail}</p>
             <p>{sideQuests.projects}</p>
@@ -232,7 +240,7 @@ export function Site() {
             beyond work
             <Underline />
           </h2>
-          <article className="ink-card">
+          <article className="plain-block">
             <p>{beyondWork}</p>
           </article>
         </section>
@@ -244,7 +252,7 @@ export function Site() {
           </h2>
           <div className="notes-list">
             {publicNotes.map((note) => (
-              <article key={note.text} className="ink-card">
+              <article key={note.text} className="note">
                 <p>{note.text}</p>
                 <p className="note-sources">
                   {note.sources.map((source) => (
@@ -273,14 +281,14 @@ export function Site() {
             {links.map((link) => (
               <li key={link.id}>
                 <a
-                  className="ink-card contact-card"
+                  className="glass-btn contact-card"
                   href={link.href}
                   target={link.id === "email" ? undefined : "_blank"}
                   rel={link.id === "email" ? undefined : "noopener noreferrer"}
                   aria-label={link.logo ? link.label : undefined}
                 >
                   {link.logo ? (
-                    <Logo src={link.logo} alt="" invert={"invert" in link && link.invert} />
+                    <Logo src={link.logo} alt="" invert={"invert" in link && Boolean(link.invert)} />
                   ) : (
                     <span className="contact-detail">{link.detail}</span>
                   )}
@@ -322,13 +330,11 @@ function ReadingList({
         <Underline />
       </h2>
       {items.length === 0 ? (
-        <article className="ink-card">
-          <p>{empty}</p>
-        </article>
+        <p className="lede empty-note">{empty}</p>
       ) : (
         <div className="notes-list">
           {items.map((item) => (
-            <article key={item.href} className="ink-card">
+            <article key={item.href} className="note">
               <h3>
                 <a href={item.href} target="_blank" rel="noopener noreferrer">
                   {item.title}
@@ -350,29 +356,33 @@ function SocialRow() {
         .filter((link) => link.id !== "email")
         .map((link) => (
           <li key={link.id}>
-            <a href={link.href} target="_blank" rel="noopener noreferrer" aria-label={link.label}>
-              {link.logo ? <Logo src={link.logo} alt="" invert={"invert" in link && link.invert} /> : null}
+            <a className="glass-btn" href={link.href} target="_blank" rel="noopener noreferrer" aria-label={link.label}>
+              {link.logo ? <Logo src={link.logo} alt="" invert={"invert" in link && Boolean(link.invert)} /> : null}
             </a>
           </li>
         ))}
       <li>
-        <a href={`mailto:${profile.email}`}>email</a>
+        <a className="glass-btn glass-btn-label" href={`mailto:${profile.email}`}>
+          email
+        </a>
       </li>
     </ul>
   );
 }
 
-function Logo({ src, alt, invert = false }: { src: string; alt: string; invert?: boolean }) {
-  return (
-    <Image
-      className={invert ? "logo logo-invert" : "logo"}
-      src={src}
-      alt={alt}
-      width={40}
-      height={40}
-      unoptimized
-    />
-  );
+function Logo({
+  src,
+  alt,
+  invert = false,
+  screen = false,
+}: {
+  src: string;
+  alt: string;
+  invert?: boolean;
+  screen?: boolean;
+}) {
+  const className = ["logo", invert ? "logo-invert" : "", screen ? "logo-screen" : ""].filter(Boolean).join(" ");
+  return <Image className={className} src={src} alt={alt} width={40} height={40} unoptimized />;
 }
 
 function Underline() {
